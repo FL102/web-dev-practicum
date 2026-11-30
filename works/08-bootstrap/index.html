@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Цифровая наука 2026 — научная конференция</title>
+  <meta name="description" content="VII Всероссийская научно-практическая конференция «Цифровая наука 2026»: машинное обучение и анализ данных в исследованиях. 15–17 декабря 2026, Казань.">
+  <!-- Bootstrap 5.3.3 and Bootstrap Icons are stored locally so the page works from file:// without internet -->
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
+
+<a class="visually-hidden-focusable btn btn-light position-absolute top-0 start-0 m-2 z-3" href="#main">Перейти к содержимому</a>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-lg fixed-top site-nav" aria-label="Основная навигация">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="7" cy="23" r="4"/><circle cx="16" cy="9" r="4"/><circle cx="25" cy="20" r="4"/>
+        <path d="M7 23 16 9l9 11" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <span>Цифровая наука <span class="brand-year">2026</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-lg-auto gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="#about">О конференции</a></li>
+        <li class="nav-item"><a class="nav-link" href="#program">Программа</a></li>
+        <li class="nav-item"><a class="nav-link" href="#speakers">Спикеры</a></li>
+        <li class="nav-item"><a class="nav-link" href="#news">Новости</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Участникам</a>
+          <ul class="dropdown-menu shadow-sm">
+            <li><a class="dropdown-item" href="#sections"><i class="bi bi-diagram-3 me-2"></i>Секции</a></li>
+            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#termsModal"><i class="bi bi-file-earmark-text me-2"></i>Условия участия</a></li>
+            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#abstractModal"><i class="bi bi-journal-text me-2"></i>Требования к тезисам</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#gallery"><i class="bi bi-images me-2"></i>Фото 2025 года</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a class="btn btn-primary px-4 mt-2 mt-lg-0" href="#register">Зарегистрироваться</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <img class="hero__img" src="images/hero.jpg" alt="Докладчик выступает перед полным залом" width="1800" height="1200">
+  <div class="container position-relative">
+    <div class="row">
+      <div class="col-lg-9 col-xl-8">
+        <p class="hero__kicker mb-3">VII Всероссийская научно-практическая конференция</p>
+        <h1 class="hero__title">Данные, модели, открытия</h1>
+        <p class="hero__lead">Три дня о том, как машинное обучение и анализ данных меняют работу учёных: от поиска новых материалов до чтения научной литературы.</p>
+
+        <dl class="hero__facts">
+          <div>
+            <dt><i class="bi bi-calendar3"></i> Когда</dt>
+            <dd>15–17 декабря 2026</dd>
+          </div>
+          <div>
+            <dt><i class="bi bi-geo-alt"></i> Где</dt>
+            <dd>Казань, научный центр «Горизонт»</dd>
+          </div>
+        </dl>
+
+        <div class="d-flex flex-wrap gap-2 gap-sm-3">
+          <a class="btn btn-primary btn-lg px-4" href="#register"><i class="bi bi-pencil-square me-2"></i>Зарегистрироваться</a>
+          <a class="btn btn-outline-light btn-lg px-4" href="#program">Смотреть программу</a>
+        </div>
+        <p class="hero__note mt-3 mb-0"><span class="badge text-bg-warning me-2">До 1 декабря</span>приём тезисов докладов</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ STATS ============ -->
+  <section class="stats container" aria-label="Конференция в цифрах">
+    <div class="row g-0 stats__panel shadow">
+      <div class="col-6 col-md-3 stat">
+        <i class="bi bi-people stat__icon"></i>
+        <p class="stat__num">420</p><p class="stat__label">участников</p>
+      </div>
+      <div class="col-6 col-md-3 stat">
+        <i class="bi bi-mic stat__icon"></i>
+        <p class="stat__num">96</p><p class="stat__label">докладов</p>
+      </div>
+      <div class="col-6 col-md-3 stat">
+        <i class="bi bi-diagram-3 stat__icon"></i>
+        <p class="stat__num">6</p><p class="stat__label">тематических секций</p>
+      </div>
+      <div class="col-6 col-md-3 stat">
+        <i class="bi bi-building stat__icon"></i>
+        <p class="stat__num">38</p><p class="stat__label">организаций из 21 города</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-lg-6">
+          <h2 class="section-title">О конференции</h2>
+          <p class="lead">«Цифровая наука» собирает исследователей, которые применяют методы анализа данных в своей области: физиков, биологов, медиков, лингвистов и преподавателей.</p>
+          <p>Конференция проходит седьмой год. В программе пленарные доклады, шесть секций, постерная сессия для аспирантов и мастер-классы по инструментам. Доклады принимаются как от научных групп, так и от студентов старших курсов.</p>
+          <ul class="list-unstyled about-list mb-4">
+            <li><i class="bi bi-check2-circle"></i>Тезисы публикуются в сборнике с индексацией в РИНЦ</li>
+            <li><i class="bi bi-check2-circle"></i>Лучшие работы рекомендуют в журнал «Вестник цифровой науки»</li>
+            <li><i class="bi bi-check2-circle"></i>Можно выступить очно или подключиться онлайн</li>
+          </ul>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary" href="#sections">Выбрать секцию</a>
+            <button class="btn btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#termsModal">Условия участия</button>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <figure class="about-photo mb-0">
+            <img class="img-fluid rounded-4" src="images/about.jpg" alt="Слушатели в зале конференции" width="1000" height="667" loading="lazy">
+            <figcaption class="about-photo__cap">Пленарное заседание 2025 года, 380 слушателей</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROGRAM + SIDEBAR ============ -->
+  <section class="section section--tint" id="program">
+    <div class="container">
+      <div class="row g-4 g-xl-5">
+
+        <!-- program -->
+        <div class="col-lg-8">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+              <h2 class="section-title mb-1">Программа</h2>
+              <p class="text-body-secondary mb-0">Время московское. Нажмите на доклад, чтобы прочитать аннотацию.</p>
+            </div>
+            <a class="btn btn-outline-primary btn-sm" href="#" data-bs-toggle="modal" data-bs-target="#pdfModal"><i class="bi bi-download me-2"></i>Программа в PDF</a>
+          </div>
+
+          <ul class="nav nav-pills day-tabs mb-3" id="dayTabs" role="tablist">
+            <li class="nav-item flex-fill" role="presentation">
+              <button class="nav-link active w-100" id="day1-tab" data-bs-toggle="pill" data-bs-target="#day1" type="button" role="tab" aria-controls="day1" aria-selected="true">
+                <span class="d-block fw-semibold">День 1</span><small>15 декабря, вт</small>
+              </button>
+            </li>
+            <li class="nav-item flex-fill" role="presentation">
+              <button class="nav-link w-100" id="day2-tab" data-bs-toggle="pill" data-bs-target="#day2" type="button" role="tab" aria-controls="day2" aria-selected="false">
+                <span class="d-block fw-semibold">День 2</span><small>16 декабря, ср</small>
+              </button>
+            </li>
+            <li class="nav-item flex-fill" role="presentation">
+              <button class="nav-link w-100" id="day3-tab" data-bs-toggle="pill" data-bs-target="#day3" type="button" role="tab" aria-controls="day3" aria-selected="false">
+                <span class="d-block fw-semibold">День 3</span><small>17 декабря, чт</small>
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- DAY 1 -->
+            <div class="tab-pane fade show active" id="day1" role="tabpanel" aria-labelledby="day1-tab" tabindex="0">
+              <div class="accordion program" id="acc-day1">
+                <div class="program__break"><span class="program__time">09:00</span>Регистрация участников, кофе</div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d1t1" aria-expanded="false" aria-controls="d1t1">
+                      <span class="program__time">10:00</span>
+                      <span class="program__body">
+                        <span class="program__title">Открытие конференции</span>
+                        <span class="program__who">Оргкомитет и председатель программного комитета А. В. Соколов</span>
+                      </span>
+                    </button>
+                  </h3>
+                  <div id="d1t1" class="accordion-collapse collapse" data-bs-parent="#acc-day1">
+                    <div class="accordion-body">Приветствие участников, итоги приёма докладов, объявление номинаций на лучший доклад молодого учёного. Большой зал, 30 минут.</div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d1t2" aria-expanded="false" aria-controls="d1t2">
+                      <span class="program__time">10:30</span>
+                      <span class="program__body">
+                        <span class="program__title">Модели-основы для научных данных <span class="badge rounded-pill badge-plenary">пленарный</span></span>
+                        <span class="program__who"><img src="images/sp-sokolov.jpg" alt="" width="28" height="28">Андрей Соколов, д.т.н.</span>
+                      </span>
+                    </button>
+                  </h3>
+                  <div id="d1t2" class="accordion-collapse collapse" data-bs-parent="#acc-day1">
+                    <div class="accordion-body">Почему большие модели, обученные на текстах и изображениях, плохо переносятся на спектры, временные ряды и данные экспериментов. Докладчик покажет три подхода к дообучению на малых выборках и сравнит их на задачах из физики и химии.</div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d1t3" aria-expanded="false" aria-controls="d1t3">
+                      <span class="program__time">11:30</span>
+                      <span class="program__body">
+                        <span class="program__title">Графовые нейросети для поиска новых материалов <span class="badge rounded-pill badge-plenary">пленарный</span></span>
+                        <span class="program__who"><img src="images/sp-morozova.jpg" alt="" width="28" height="28">Елена Морозова, к.ф.-м.н.</span>
+                      </span>
+                    </button>
+                  </h3>
+                  <div id="d1t3" class="accordion-collapse collapse" data-bs-parent="#acc-day1">
+                    <div class="accordion-body">Как кристаллическую решётку представить в виде графа и предсказать её свойства без дорогого квантово-химического расчёта. Результаты проверки на 12 тысячах соединений и разбор ошибок модели.</div>
+                  </div>
+                </div>
+
+                <div class="program__break"><span class="program__time">12:30</span>Обед</div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d1t4" aria-expanded="false" aria-controls="d1t4">
+                      <span class="program__time">14:00</span>
+                      <span class="program__body">
+                        <span class="program__title">Предсказание структуры белков: что изменилось за пять лет <span class="badge rounded-pill text-bg-light border">Биоинформатика</span></span>
+                        <span class="program__who"><img src="images/sp-garin.jpg" alt="" width="28" height="28">Михаил Гарин, д.б.н.</span>
+                      </span>
+                    </button>
+                  </h3>
+                  <div id="d1t4" class="accordion-collapse collapse" data-bs-parent="#acc-day1">
+                    <div class="accordion-body">Обзор моделей предсказания структуры и опыт лаборатории: где предсказаниям можно доверять, а где без эксперимента не обойтись. Зал «Биология», секция 3.</div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d1t5" aria-expanded="false" aria-controls="d1t5">
+                      <span class="program__time">15:30</span>
+                      <span class="program__body">
+                        <span class="program__title">Воспроизводимость вычислительных экспериментов <span class="badge rounded-pill text-bg-light border">Анализ данных</span></span>
+                        <span class="program__who"><img src="images/sp-belova.jpg" alt="" width="28" height="28">Анна Белова, аспирант</span>
+                      </span>
+                    </button>
+                  </h3>
+                  <div id="d1t5" class="accordion-collapse collapse" data-bs-parent="#acc-day1">
+                    <div class="accordion-body">Из 50 статей с открытым кодом удалось воспроизвести результаты только 19. Докладчица расскажет, что мешало в остальных случаях, и предложит чек-лист для авторов.</div>
+                  </div>
+                </div>
+
+                <div class="program__break"><span class="program__time">17:00</span>Постерная сессия аспирантов, фойе 2 этажа</div>
+              </div>
+            </div>
+
+            <!-- DAY 2 -->
+            <div class="tab-pane fade" id="day2" role="tabpanel" aria-labelledby="day2-tab" tabindex="0">
+              <div class="accordion program" id="acc-day2">
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d2t1" aria-expanded="false" aria-controls="d2t1">
+                      <span class="program__time">10:00</span>
+                      <span class="program__body">
+                        <span class="program__title">Большие языковые модели в работе с научной литературой <span class="badge rounded-pill badge-plenary">пленарный</span></span>
+                        <span class="program__who"><img src="images/sp-lebedeva.jpg" alt="" width="28" height="28">Ольга Лебедева</span>
+                      </span>
+                    </button>
+                  </h3>
+                  <div id="d2t1" class="accordion-collapse collapse" data-bs-parent="#acc-day2">
+                    <div class="accordion-body">Поиск по статьям, извлечение фактов из таблиц и составление обзоров. Докладчица сравнит ответы моделей с ответами экспертов и покажет, как проверять ссылки, которые модель приводит.</div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d2t2" aria-expanded="false" aria-controls="d2t2">
+                      <span class="program__time">11:30</span>
+                      <span class="program__body">
+                        <span class="program__title">Компьютерное зрение в микроскопии <span class="badge rounded-pill text-bg-light border">Компьютерное зрение</span></span>
+                        <span class="program__who"><img src="images/sp-nikitin.jpg" alt="" width="28" height="28">Павел Никитин, к.т.н.</span>
+                      </span>
+                    </button>
+                  </h3>
+                  <div id="d2t2" class="accordion-collapse collapse" data-bs-parent="#acc-day2">
+                    <div class="accordion-body">Автоматический подсчёт клеток и поиск дефектов на снимках электронного микроскопа. Разметка данных силами студентов и проверка качества разметки.</div>
+                  </div>
+                </div>
+
+                <div class="program__break"><span class="program__time">13:00</span>Обед</div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d2t3" aria-expanded="false" aria-controls="d2t3">
+                      <span class="program__time">14:00</span>
+                      <span class="program__body">
+                        <span class="program__title">Мастер-класс: Jupyter, Git и DVC для научной группы <span class="badge rounded-pill text-bg-success">мастер-класс</span></span>
+                        <span class="program__who"><img src="images/sp-khan.jpg" alt="" width="28" height="28">Дмитрий Хан</span>
+                      </span>
+                    </button>
+                  </h3>
+                  <div id="d2t3" class="accordion-collapse collapse" data-bs-parent="#acc-day2">
+                    <div class="accordion-body">Практическое занятие, 2 часа. Участники соберут репозиторий проекта с версионированием данных и автоматическим отчётом. Нужен ноутбук, мест 30, запись при регистрации.</div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d2t4" aria-expanded="false" aria-controls="d2t4">
+                      <span class="program__time">16:30</span>
+                      <span class="program__body">
+                        <span class="program__title">Секционные заседания 1–6</span>
+                        <span class="program__who">Залы «Физика», «Биология», «Лингвистика», ауд. 204, 205, 211а</span>
+                      </span>
+                    </button>
+                  </h3>
+                  <div id="d2t4" class="accordion-collapse collapse" data-bs-parent="#acc-day2">
+                    <div class="accordion-body">Параллельная работа шести секций, по 10–12 докладов в каждой. Регламент: 12 минут доклад и 3 минуты вопросы. Состав секций описан ниже, в разделе «Секции».</div>
+                  </div>
+                </div>
+
+                <div class="program__break"><span class="program__time">19:00</span>Неформальный вечер для участников, ресторан на 1 этаже</div>
+              </div>
+            </div>
+
+            <!-- DAY 3 -->
+            <div class="tab-pane fade" id="day3" role="tabpanel" aria-labelledby="day3-tab" tabindex="0">
+              <div class="accordion program" id="acc-day3">
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d3t1" aria-expanded="false" aria-controls="d3t1">
+                      <span class="program__time">10:00</span>
+                      <span class="program__body">
+                        <span class="program__title">ИИ-ассистенты в преподавании: опыт двух семестров <span class="badge rounded-pill text-bg-light border">Образование</span></span>
+                        <span class="program__who"><img src="images/sp-ignatyev.jpg" alt="" width="28" height="28">Игорь Игнатьев, к.э.н.</span>
+                      </span>
+                    </button>
+                  </h3>
+                  <div id="d3t1" class="accordion-collapse collapse" data-bs-parent="#acc-day3">
+                    <div class="accordion-body">Что изменилось в оценках и посещаемости, когда студенты получили ассистента для разбора задач. Результаты опроса 640 студентов и преподавателей.</div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d3t2" aria-expanded="false" aria-controls="d3t2">
+                      <span class="program__time">11:00</span>
+                      <span class="program__body">
+                        <span class="program__title">Инфраструктура для обучения моделей в университете <span class="badge rounded-pill text-bg-light border">Анализ данных</span></span>
+                        <span class="program__who"><img src="images/sp-khan.jpg" alt="" width="28" height="28">Дмитрий Хан</span>
+                      </span>
+                    </button>
+                  </h3>
+                  <div id="d3t2" class="accordion-collapse collapse" data-bs-parent="#acc-day3">
+                    <div class="accordion-body">Как поделить один вычислительный кластер между двадцатью научными группами: очередь задач, квоты и учёт ресурсов.</div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d3t3" aria-expanded="false" aria-controls="d3t3">
+                      <span class="program__time">12:30</span>
+                      <span class="program__body">
+                        <span class="program__title">Круглый стол «Этика ИИ в научных публикациях»</span>
+                        <span class="program__who">Модератор: Ольга Лебедева</span>
+                      </span>
+                    </button>
+                  </h3>
+                  <div id="d3t3" class="accordion-collapse collapse" data-bs-parent="#acc-day3">
+                    <div class="accordion-body">Нужно ли указывать использование языковых моделей в статье, как рецензентам проверять сгенерированный текст и что об этом пишут редакции журналов.</div>
+                  </div>
+                </div>
+
+                <div class="program__break"><span class="program__time">14:30</span>Награждение лучших докладов и закрытие конференции</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- sidebar -->
+        <aside class="col-lg-4">
+          <div class="vstack gap-4 sidebar">
+
+            <div class="card border-0 shadow-sm" id="contacts">
+              <div class="card-body p-4">
+                <h2 class="h5 card-title mb-3">Место проведения</h2>
+                <svg class="venue-map mb-3" viewBox="0 0 320 170" role="img" aria-label="Схема: научный центр «Горизонт» у набережной реки Казанки, рядом станция метро «Кремлёвская»">
+                  <rect width="320" height="170" rx="12" fill="#E8EEFB"/>
+                  <path d="M-10 128 C 60 104, 120 150, 190 126 S 300 96, 330 112 L330 180 L-10 180Z" fill="#BFD2F5"/>
+                  <g stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none">
+                    <path d="M20 40 H300"/><path d="M90 10 V110"/><path d="M210 10 V115"/><path d="M20 90 L300 74"/>
+                  </g>
+                  <g fill="#D3DDF2"><rect x="105" y="50" width="38" height="20" rx="3"/><rect x="225" y="48" width="56" height="18" rx="3"/><rect x="30" y="52" width="44" height="26" rx="3"/></g>
+                  <circle cx="90" cy="40" r="8" fill="#fff" stroke="#D0362D" stroke-width="3"/><text x="102" y="31" font-size="10" fill="#5A6788">м. Кремлёвская</text>
+                  <path d="M160 70c0-9 7-15 15-15s15 6 15 15c0 11-15 24-15 24s-15-13-15-24z" fill="#2D5BFF"/>
+                  <circle cx="175" cy="70" r="5" fill="#fff"/>
+                  <text x="150" y="118" font-size="11" font-weight="700" fill="#0F1B3D">«Горизонт»</text>
+                  <text x="236" y="150" font-size="10" fill="#4C6AA8" font-style="italic">р. Казанка</text>
+                </svg>
+                <p class="fw-semibold mb-1">Научный центр «Горизонт»</p>
+                <p class="text-body-secondary small mb-3">Казань, ул. Университетская, 18. Вход с набережной, корпус Б.</p>
+                <button class="btn btn-outline-primary btn-sm w-100" type="button" data-bs-toggle="collapse" data-bs-target="#howToGet" aria-expanded="false" aria-controls="howToGet">
+                  <i class="bi bi-signpost-2 me-2"></i>Как добраться
+                </button>
+                <div class="collapse" id="howToGet">
+                  <ul class="list-group list-group-flush small mt-3">
+                    <li class="list-group-item px-0"><i class="bi bi-train-front me-2 text-primary"></i>Метро «Кремлёвская», 7 минут пешком</li>
+                    <li class="list-group-item px-0"><i class="bi bi-bus-front me-2 text-primary"></i>Автобусы 6, 37, 74, остановка «Набережная»</li>
+                    <li class="list-group-item px-0"><i class="bi bi-airplane me-2 text-primary"></i>Аэроэкспресс до вокзала, затем метро, около 50 минут</li>
+                    <li class="list-group-item px-0"><i class="bi bi-p-circle me-2 text-primary"></i>Парковка для участников по бейджу</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="card border-0 shadow-sm" id="news">
+              <div class="card-body p-4">
+                <h2 class="h5 card-title mb-3">Новости</h2>
+                <div class="list-group list-group-flush news">
+                  <a class="list-group-item list-group-item-action news__item" href="#" data-bs-toggle="modal" data-bs-target="#newsModal1">
+                    <img src="images/news-program.jpg" alt="" width="88" height="66" loading="lazy">
+                    <span><time datetime="2026-11-20">20 ноября 2026</time><span class="news__title">Опубликована программа конференции</span></span>
+                  </a>
+                  <a class="list-group-item list-group-item-action news__item" href="#" data-bs-toggle="modal" data-bs-target="#newsModal2">
+                    <img src="images/news-abstracts.jpg" alt="" width="88" height="66" loading="lazy">
+                    <span><time datetime="2026-11-12">12 ноября 2026</time><span class="news__title">Приём тезисов продлён до 1 декабря</span></span>
+                  </a>
+                  <a class="list-group-item list-group-item-action news__item" href="#" data-bs-toggle="modal" data-bs-target="#newsModal3">
+                    <img src="images/news-journal.jpg" alt="" width="88" height="66" loading="lazy">
+                    <span><time datetime="2026-10-28">28 октября 2026</time><span class="news__title">Лучшие доклады опубликует «Вестник цифровой науки»</span></span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card border-0 subscribe text-white">
+              <div class="card-body p-4">
+                <i class="bi bi-envelope-paper fs-2 d-block mb-2"></i>
+                <h2 class="h5 card-title">Будьте в курсе</h2>
+                <p class="small opacity-75">Пришлём письмо, когда откроется трансляция и выйдет сборник тезисов. Не чаще раза в неделю.</p>
+                <form class="needs-validation" id="subscribeForm" novalidate>
+                  <div class="input-group">
+                    <input class="form-control" type="email" id="subEmail" placeholder="Ваш email" aria-label="Email для рассылки" required>
+                    <button class="btn btn-light fw-semibold" type="submit">Подписаться</button>
+                    <div class="invalid-feedback text-white">Введите адрес вида name@mail.ru</div>
+                  </div>
+                </form>
+                <div class="alert alert-success py-2 px-3 mt-3 mb-0 small d-none" id="subscribeOk" role="status"></div>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SPEAKERS ============ -->
+  <section class="section" id="speakers">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+        <h2 class="section-title mb-0">Спикеры</h2>
+        <p class="text-body-secondary mb-0">Пленарные докладчики и ведущие мастер-классов</p>
+      </div>
+      <div class="row g-3 g-lg-4">
+        <div class="col-6 col-md-4 col-lg-3">
+          <article class="card speaker h-100">
+            <img class="card-img-top" src="images/sp-sokolov.jpg" alt="Андрей Соколов" width="400" height="400" loading="lazy">
+            <div class="card-body">
+              <h3 class="speaker__name">Андрей Соколов</h3>
+              <p class="speaker__role">д.т.н., профессор, НИИ цифровых технологий «Вектор»</p>
+              <p class="speaker__topic">Модели-основы для научных данных</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0"><span class="badge rounded-pill badge-plenary">пленарный</span> <span class="badge text-bg-light border">15 дек, 10:30</span></div>
+          </article>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <article class="card speaker h-100">
+            <img class="card-img-top" src="images/sp-morozova.jpg" alt="Елена Морозова" width="400" height="400" loading="lazy">
+            <div class="card-body">
+              <h3 class="speaker__name">Елена Морозова</h3>
+              <p class="speaker__role">к.ф.-м.н., ведущий научный сотрудник, лаборатория материаловедения</p>
+              <p class="speaker__topic">Графовые нейросети для поиска новых материалов</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0"><span class="badge rounded-pill badge-plenary">пленарный</span> <span class="badge text-bg-light border">15 дек, 11:30</span></div>
+          </article>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <article class="card speaker h-100">
+            <img class="card-img-top" src="images/sp-garin.jpg" alt="Михаил Гарин" width="400" height="400" loading="lazy">
+            <div class="card-body">
+              <h3 class="speaker__name">Михаил Гарин</h3>
+              <p class="speaker__role">д.б.н., заведующий лабораторией структурной биологии</p>
+              <p class="speaker__topic">Предсказание структуры белков: что изменилось за пять лет</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0"><span class="badge text-bg-light border">15 дек, 14:00</span></div>
+          </article>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <article class="card speaker h-100">
+            <img class="card-img-top" src="images/sp-lebedeva.jpg" alt="Ольга Лебедева" width="400" height="400" loading="lazy">
+            <div class="card-body">
+              <h3 class="speaker__name">Ольга Лебедева</h3>
+              <p class="speaker__role">руководитель группы обработки текстов, Приволжский университет данных</p>
+              <p class="speaker__topic">Большие языковые модели в работе с научной литературой</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0"><span class="badge rounded-pill badge-plenary">пленарный</span> <span class="badge text-bg-light border">16 дек, 10:00</span></div>
+          </article>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <article class="card speaker h-100">
+            <img class="card-img-top" src="images/sp-nikitin.jpg" alt="Павел Никитин" width="400" height="400" loading="lazy">
+            <div class="card-body">
+              <h3 class="speaker__name">Павел Никитин</h3>
+              <p class="speaker__role">к.т.н., доцент кафедры информационных систем</p>
+              <p class="speaker__topic">Компьютерное зрение в микроскопии</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0"><span class="badge text-bg-light border">16 дек, 11:30</span></div>
+          </article>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <article class="card speaker h-100">
+            <img class="card-img-top" src="images/sp-belova.jpg" alt="Анна Белова" width="400" height="400" loading="lazy">
+            <div class="card-body">
+              <h3 class="speaker__name">Анна Белова</h3>
+              <p class="speaker__role">аспирант, лаборатория вычислительных методов</p>
+              <p class="speaker__topic">Воспроизводимость вычислительных экспериментов</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0"><span class="badge text-bg-info">молодой учёный</span> <span class="badge text-bg-light border">15 дек, 15:30</span></div>
+          </article>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <article class="card speaker h-100">
+            <img class="card-img-top" src="images/sp-khan.jpg" alt="Дмитрий Хан" width="400" height="400" loading="lazy">
+            <div class="card-body">
+              <h3 class="speaker__name">Дмитрий Хан</h3>
+              <p class="speaker__role">технический директор вычислительного центра</p>
+              <p class="speaker__topic">Jupyter, Git и DVC для научной группы</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0"><span class="badge text-bg-success">мастер-класс</span> <span class="badge text-bg-light border">16 дек, 14:00</span></div>
+          </article>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <article class="card speaker h-100">
+            <img class="card-img-top" src="images/sp-ignatyev.jpg" alt="Игорь Игнатьев" width="400" height="400" loading="lazy">
+            <div class="card-body">
+              <h3 class="speaker__name">Игорь Игнатьев</h3>
+              <p class="speaker__role">к.э.н., руководитель секции «Цифровое образование»</p>
+              <p class="speaker__topic">ИИ-ассистенты в преподавании: опыт двух семестров</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0"><span class="badge text-bg-light border">17 дек, 10:00</span></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTIONS + REGISTRATION ============ -->
+  <section class="section section--tint" id="sections">
+    <div class="container">
+      <div class="row g-4 g-xl-5">
+        <div class="col-lg-6">
+          <h2 class="section-title">Секции</h2>
+          <p class="text-body-secondary">Выберите секцию, которая ближе к теме вашего доклада. Слушатели могут переходить между залами свободно.</p>
+
+          <div class="accordion sections-acc" id="sectionsAcc">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#sec1" aria-expanded="true" aria-controls="sec1">
+                  <span class="sec-num">1</span>Машинное обучение в естественных науках
+                </button>
+              </h3>
+              <div id="sec1" class="accordion-collapse collapse show" data-bs-parent="#sectionsAcc">
+                <div class="accordion-body">
+                  <p>Модели для физики, химии и наук о Земле: предсказание свойств веществ, обработка спектров, климатические данные.</p>
+                  <ul class="sec-meta list-unstyled mb-0">
+                    <li><i class="bi bi-person-badge"></i>Руководитель: Е. А. Морозова, к.ф.-м.н.</li>
+                    <li><i class="bi bi-door-open"></i>Зал «Физика», 16 декабря</li>
+                    <li><i class="bi bi-mic"></i>18 докладов</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sec2" aria-expanded="false" aria-controls="sec2">
+                  <span class="sec-num">2</span>Анализ больших данных
+                </button>
+              </h3>
+              <div id="sec2" class="accordion-collapse collapse" data-bs-parent="#sectionsAcc">
+                <div class="accordion-body">
+                  <p>Хранение и обработка научных данных, статистические методы, воспроизводимость исследований и открытые наборы данных.</p>
+                  <ul class="sec-meta list-unstyled mb-0">
+                    <li><i class="bi bi-person-badge"></i>Руководитель: Д. Р. Хан</li>
+                    <li><i class="bi bi-door-open"></i>Аудитория 204, 16 декабря</li>
+                    <li><i class="bi bi-mic"></i>17 докладов</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sec3" aria-expanded="false" aria-controls="sec3">
+                  <span class="sec-num">3</span>Биоинформатика и медицина
+                </button>
+              </h3>
+              <div id="sec3" class="accordion-collapse collapse" data-bs-parent="#sectionsAcc">
+                <div class="accordion-body">
+                  <p>Геномика, структура белков, анализ медицинских изображений и клинических данных.</p>
+                  <ul class="sec-meta list-unstyled mb-0">
+                    <li><i class="bi bi-person-badge"></i>Руководитель: М. С. Гарин, д.б.н.</li>
+                    <li><i class="bi bi-door-open"></i>Зал «Биология», 15–16 декабря</li>
+                    <li><i class="bi bi-mic"></i>16 докладов</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sec4" aria-expanded="false" aria-controls="sec4">
+                  <span class="sec-num">4</span>Компьютерное зрение
+                </button>
+              </h3>
+              <div id="sec4" class="accordion-collapse collapse" data-bs-parent="#sectionsAcc">
+                <div class="accordion-body">
+                  <p>Обработка снимков с микроскопов, телескопов и спутников, разметка данных, обнаружение объектов.</p>
+                  <ul class="sec-meta list-unstyled mb-0">
+                    <li><i class="bi bi-person-badge"></i>Руководитель: П. И. Никитин, к.т.н.</li>
+                    <li><i class="bi bi-door-open"></i>Аудитория 205, 16 декабря</li>
+                    <li><i class="bi bi-mic"></i>15 докладов</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sec5" aria-expanded="false" aria-controls="sec5">
+                  <span class="sec-num">5</span>Обработка естественного языка
+                </button>
+              </h3>
+              <div id="sec5" class="accordion-collapse collapse" data-bs-parent="#sectionsAcc">
+                <div class="accordion-body">
+                  <p>Языковые модели, анализ научных текстов, корпусная лингвистика, работа с языками народов России.</p>
+                  <ul class="sec-meta list-unstyled mb-0">
+                    <li><i class="bi bi-person-badge"></i>Руководитель: О. В. Лебедева</li>
+                    <li><i class="bi bi-door-open"></i>Зал «Лингвистика», 16 декабря</li>
+                    <li><i class="bi bi-mic"></i>16 докладов</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sec6" aria-expanded="false" aria-controls="sec6">
+                  <span class="sec-num">6</span>Цифровое образование
+                </button>
+              </h3>
+              <div id="sec6" class="accordion-collapse collapse" data-bs-parent="#sectionsAcc">
+                <div class="accordion-body">
+                  <p>Онлайн-курсы, ИИ в обучении, оценка знаний, подготовка кадров для работы с данными.</p>
+                  <ul class="sec-meta list-unstyled mb-0">
+                    <li><i class="bi bi-person-badge"></i>Руководитель: И. В. Игнатьев, к.э.н.</li>
+                    <li><i class="bi bi-door-open"></i>Аудитория 211а, 16–17 декабря</li>
+                    <li><i class="bi bi-mic"></i>14 докладов</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- registration -->
+        <div class="col-lg-6" id="register">
+          <div class="card border-0 shadow reg-card">
+            <div class="card-body p-4 p-md-5">
+              <h2 class="section-title">Регистрация</h2>
+              <p class="text-body-secondary">Участие бесплатное. После регистрации на почту придёт письмо с подтверждением и формой для загрузки тезисов.</p>
+
+              <form class="needs-validation" id="regForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <div class="form-floating">
+                      <input class="form-control" id="regName" name="name" placeholder="Иван Петров" autocomplete="name" required minlength="3">
+                      <label for="regName">Имя и фамилия</label>
+                      <div class="invalid-feedback">Укажите имя и фамилию</div>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-floating">
+                      <input class="form-control" id="regEmail" name="email" type="email" placeholder="name@mail.ru" autocomplete="email" required>
+                      <label for="regEmail">Электронная почта</label>
+                      <div class="invalid-feedback">Введите адрес вида name@mail.ru</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-floating">
+                      <input class="form-control" id="regOrg" name="org" placeholder="Университет" autocomplete="organization" required>
+                      <label for="regOrg">Организация</label>
+                      <div class="invalid-feedback">Укажите вуз, институт или компанию</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-floating">
+                      <select class="form-select" id="regSection" name="section" required>
+                        <option value="" selected disabled>Выберите секцию</option>
+                        <option>1. Машинное обучение в естественных науках</option>
+                        <option>2. Анализ больших данных</option>
+                        <option>3. Биоинформатика и медицина</option>
+                        <option>4. Компьютерное зрение</option>
+                        <option>5. Обработка естественного языка</option>
+                        <option>6. Цифровое образование</option>
+                      </select>
+                      <label for="regSection">Секция</label>
+                      <div class="invalid-feedback">Выберите секцию</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <p class="form-label mb-2">Формат участия</p>
+                    <div class="d-flex flex-wrap gap-3">
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="format" id="fmtTalk" value="Доклад очно" checked>
+                        <label class="form-check-label" for="fmtTalk">Доклад очно</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="format" id="fmtOnline" value="Доклад онлайн">
+                        <label class="form-check-label" for="fmtOnline">Доклад онлайн</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="format" id="fmtListener" value="Слушатель">
+                        <label class="form-check-label" for="fmtListener">Слушатель</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="regMaster" name="master">
+                      <label class="form-check-label" for="regMaster">Записаться на мастер-класс 16 декабря (30 мест)</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="regTerms" required>
+                      <label class="form-check-label" for="regTerms">
+                        Принимаю <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">условия участия</a> и согласен на обработку персональных данных
+                      </label>
+                      <div class="invalid-feedback">Без согласия регистрация невозможна</div>
+                    </div>
+                  </div>
+                  <div class="col-12 d-grid">
+                    <button class="btn btn-primary btn-lg" type="submit"><i class="bi bi-send me-2"></i>Зарегистрироваться</button>
+                  </div>
+                </div>
+              </form>
+              <div class="alert alert-success d-flex gap-3 mt-4 mb-0 d-none" id="regOk" role="status" tabindex="-1">
+                <i class="bi bi-check-circle-fill fs-4"></i>
+                <div id="regOkText"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+        <h2 class="section-title mb-0">Как это было в 2025 году</h2>
+        <p class="text-body-secondary mb-0">VI конференция, Казань, 380 участников</p>
+      </div>
+      <div id="galleryCarousel" class="carousel slide gallery" data-bs-ride="false">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Фото 1"></button>
+          <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="1" aria-label="Фото 2"></button>
+          <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="2" aria-label="Фото 3"></button>
+          <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="3" aria-label="Фото 4"></button>
+        </div>
+        <div class="carousel-inner rounded-4">
+          <div class="carousel-item active">
+            <img src="images/gallery-1.jpg" class="d-block w-100" alt="Секционное заседание за круглыми столами">
+            <div class="carousel-caption"><p>Секция «Анализ больших данных»: обсуждение после доклада</p></div>
+          </div>
+          <div class="carousel-item">
+            <img src="images/gallery-2.jpg" class="d-block w-100" alt="Участники задают вопросы докладчику" loading="lazy">
+            <div class="carousel-caption"><p>Постерная сессия аспирантов</p></div>
+          </div>
+          <div class="carousel-item">
+            <img src="images/gallery-3.jpg" class="d-block w-100" alt="Слушатели в зале" loading="lazy">
+            <div class="carousel-caption"><p>Мастер-класс по обработке данных собрал полный зал</p></div>
+          </div>
+          <div class="carousel-item">
+            <img src="images/gallery-4.jpg" class="d-block w-100" alt="Доклад на большом экране в тёмном зале" loading="lazy">
+            <div class="carousel-caption"><p>Пленарное заседание в Большом зале</p></div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Предыдущее фото</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Следующее фото</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="container pb-5">
+    <div class="cta d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 p-4 p-md-5">
+      <div>
+        <h2 class="cta__title">До конференции осталось <span id="daysLeft">15 дней</span></h2>
+        <p class="mb-0 opacity-75">Регистрация слушателей открыта до 14 декабря, докладчиков до 1 декабря.</p>
+      </div>
+      <a class="btn btn-light btn-lg px-4 flex-shrink-0" href="#register">Зарегистрироваться</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="navbar-brand d-inline-flex align-items-center gap-2 text-white mb-3" href="#top">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="7" cy="23" r="4"/><circle cx="16" cy="9" r="4"/><circle cx="25" cy="20" r="4"/>
+            <path d="M7 23 16 9l9 11" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span>Цифровая наука 2026</span>
+        </a>
+        <p class="small opacity-75 mb-3">VII Всероссийская научно-практическая конференция о машинном обучении и анализе данных в научных исследованиях.</p>
+        <div class="d-flex gap-2">
+          <a class="social" href="#" aria-label="ВКонтакте"><i class="bi bi-chat-square-text"></i></a>
+          <a class="social" href="#" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+          <a class="social" href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h2 class="footer-title">Разделы</h2>
+        <ul class="list-unstyled footer-links">
+          <li><a href="#about">О конференции</a></li>
+          <li><a href="#program">Программа</a></li>
+          <li><a href="#speakers">Спикеры</a></li>
+          <li><a href="#news">Новости</a></li>
+          <li><a href="#sections">Секции</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h2 class="footer-title">Участникам</h2>
+        <ul class="list-unstyled footer-links">
+          <li><a href="#register">Регистрация</a></li>
+          <li><a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Условия участия</a></li>
+          <li><a href="#" data-bs-toggle="modal" data-bs-target="#abstractModal">Требования к тезисам</a></li>
+          <li><a href="#gallery">Фото 2025</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h2 class="footer-title">Оргкомитет</h2>
+        <ul class="list-unstyled footer-contacts small">
+          <li><i class="bi bi-geo-alt"></i>Казань, ул. Университетская, 18, научный центр «Горизонт»</li>
+          <li><i class="bi bi-envelope"></i><a href="mailto:org@digital-science.example">org@digital-science.example</a></li>
+          <li><i class="bi bi-telephone"></i><a href="tel:+78430000000">+7 (843) 000-00-00</a>, пн–пт 10:00–18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2 small">
+      <p class="mb-0">© 2026 Цифровая наука. Учебный проект, данные о конференции вымышлены.</p>
+      <p class="mb-0">Фото: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>. Интерфейс: Bootstrap 5.3</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODALS ============ -->
+<div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="termsTitle">Условия участия</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body">
+        <ol class="terms">
+          <li>Участие в конференции бесплатное для докладчиков и слушателей. Оргвзнос не взимается.</li>
+          <li>Докладчики отправляют тезисы объёмом до 3 страниц до 1 декабря 2026 года. Программный комитет рассматривает тезисы в течение 5 рабочих дней.</li>
+          <li>Каждый участник может выступить не более чем с двумя докладами, в том числе в соавторстве.</li>
+          <li>Регламент секционного доклада 12 минут, ответы на вопросы 3 минуты. Презентацию нужно прислать в формате PDF или PPTX до 14 декабря.</li>
+          <li>Онлайн-докладчики подключаются по ссылке из письма за 15 минут до начала секции для проверки звука.</li>
+          <li>Принятые тезисы публикуются в сборнике материалов конференции с присвоением DOI и индексацией в РИНЦ.</li>
+          <li>Проезд и проживание участники оплачивают самостоятельно. Оргкомитет может выдать письмо-приглашение для командировки.</li>
+        </ol>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Закрыть</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" id="termsAccept">Перейти к регистрации</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="abstractModal" tabindex="-1" aria-labelledby="abstractTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="abstractTitle">Требования к тезисам</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-sm align-middle mb-0">
+          <tbody>
+            <tr><th scope="row">Объём</th><td>до 3 страниц формата A4</td></tr>
+            <tr><th scope="row">Шрифт</th><td>Times New Roman 12 пт, интервал 1,0</td></tr>
+            <tr><th scope="row">Поля</th><td>2 см со всех сторон</td></tr>
+            <tr><th scope="row">Структура</th><td>УДК, название, авторы, аннотация, текст, список литературы</td></tr>
+            <tr><th scope="row">Литература</th><td>до 10 источников по ГОСТ Р 7.0.100-2018</td></tr>
+            <tr><th scope="row">Файл</th><td>DOCX, имя файла: Фамилия_секция.docx</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center p-4">
+        <i class="bi bi-file-earmark-pdf fs-1 text-danger d-block mb-2"></i>
+        <h2 class="h5" id="pdfTitle">Программа в PDF</h2>
+        <p class="small text-body-secondary">Файл с полной программой секций появится 5 декабря, после окончания рецензирования.</p>
+        <button type="button" class="btn btn-primary w-100" data-bs-dismiss="modal">Понятно</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="newsModal1" tabindex="-1" aria-labelledby="news1Title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <img class="news-modal__img" src="images/news-program.jpg" alt="" loading="lazy">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="news1Title">Опубликована программа конференции</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body">
+        <p class="small text-body-secondary mb-2"><time datetime="2026-11-20">20 ноября 2026</time></p>
+        <p>Программный комитет утвердил пленарные доклады и расписание мастер-классов. Секционные доклады добавим после рецензирования тезисов, до 5 декабря.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="newsModal2" tabindex="-1" aria-labelledby="news2Title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <img class="news-modal__img" src="images/news-abstracts.jpg" alt="" loading="lazy">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="news2Title">Приём тезисов продлён до 1 декабря</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body">
+        <p class="small text-body-secondary mb-2"><time datetime="2026-11-12">12 ноября 2026</time></p>
+        <p>По просьбам участников срок подачи тезисов перенесён с 20 ноября на 1 декабря. Тезисы, отправленные раньше, уже на рецензировании.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="newsModal3" tabindex="-1" aria-labelledby="news3Title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <img class="news-modal__img" src="images/news-journal.jpg" alt="" loading="lazy">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="news3Title">Лучшие доклады опубликует «Вестник цифровой науки»</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body">
+        <p class="small text-body-secondary mb-2"><time datetime="2026-10-28">28 октября 2026</time></p>
+        <p>Авторам десяти лучших докладов редакция журнала предложит подготовить полные статьи. Отбор проведут руководители секций по итогам выступлений.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
