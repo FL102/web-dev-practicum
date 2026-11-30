@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru" data-mode="auto" data-layout="desktop">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SoundWave — музыкальный сервис</title>
+  <meta name="description" content="SoundWave: подборки альбомов, плейлисты и плеер. Практическая работа №7, вариант 7.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/player.js" defer></script>
+  <script src="js/views.js" defer></script>
+  <script src="js/ui.js" defer></script>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-7M11 20V5M17 20V10M3 20h18"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 4v16M8 8v12M12 6v14M16 6l4 14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 4.8v14.4a1 1 0 0 0 1.5.86l11.3-7.2a1 1 0 0 0 0-1.72L9.5 3.94A1 1 0 0 0 8 4.8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 20 9 12l10-8z" fill="currentColor"/><path d="M5 19V5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8z" fill="currentColor"/><path d="M19 5v14"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 7l4.5 5L12 5l4.5 7L21 7l-2 11H5z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-queue" viewBox="0 0 24 24"><path d="M3 6h14M3 12h14M3 18h9"/><path d="m16 15 5 3-5 3z" fill="currentColor"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M21.5 3.5 2.5 11l6.5 2.5L11.5 20l3.5-4.5 5 3.5z"/><path d="m9 13.5 8-6"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M8 16h8M10 13h4"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<div class="app" id="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" aria-label="Навигация сервиса">
+    <nav class="sidebar__nav" aria-label="Основные разделы">
+      <ul class="nav-list">
+        <li><a class="nav-item is-active" href="#/" data-nav="home" aria-current="page"><svg class="icon"><use href="#i-home"/></svg><span>Главная</span></a></li>
+        <li class="mobile-only"><a class="nav-item" href="#/search" data-nav="search" data-action="focus-search"><svg class="icon"><use href="#i-search"/></svg><span>Поиск</span></a></li>
+        <li class="desktop-only"><a class="nav-item" href="#/podcasts" data-nav="podcasts"><svg class="icon"><use href="#i-mic"/></svg><span>Подкасты</span></a></li>
+        <li class="desktop-only"><a class="nav-item" href="#/genres" data-nav="genres"><svg class="icon"><use href="#i-grid"/></svg><span>Жанры</span></a></li>
+        <li><a class="nav-item" href="#/releases" data-nav="releases"><svg class="icon"><use href="#i-disc"/></svg><span>Новинки</span></a></li>
+        <li class="desktop-only"><a class="nav-item" href="#/charts" data-nav="charts"><svg class="icon"><use href="#i-chart"/></svg><span>Топ-чарты</span></a></li>
+        <li><a class="nav-item" href="#/collection" data-nav="collection"><svg class="icon"><use href="#i-library"/></svg><span class="desktop-only">Моя коллекция</span><span class="mobile-only">Коллекция</span></a></li>
+      </ul>
+    </nav>
+
+    <section class="sidebar__playlists" aria-labelledby="side-pl-title">
+      <h2 class="sidebar__title" id="side-pl-title">Плейлисты</h2>
+      <ul class="side-pl">
+        <li><button type="button" class="side-pl__item side-pl__item--create" data-action="create-playlist"><span class="side-pl__icon"><svg class="icon"><use href="#i-plus"/></svg></span>Создать плейлист</button></li>
+        <li><a class="side-pl__item" href="#/liked"><span class="side-pl__icon" style="--c:#8B5CF6"><svg class="icon"><use href="#i-heart"/></svg></span>Любимые треки</a></li>
+      </ul>
+      <ul class="side-pl" id="side-own" aria-label="Мои плейлисты"></ul>
+      <ul class="side-pl">
+        <li><a class="side-pl__item" href="#/playlist/gym"><img class="side-pl__cover" src="images/pl-gym.jpg" alt="" width="28" height="28">Тренировки</a></li>
+        <li><a class="side-pl__item" href="#/playlist/work"><img class="side-pl__cover" src="images/pl-work.jpg" alt="" width="28" height="28">Работа</a></li>
+        <li><a class="side-pl__item" href="#/playlist/relax"><img class="side-pl__cover" src="images/pl-relax.jpg" alt="" width="28" height="28">Релакс</a></li>
+        <li><a class="side-pl__item" href="#/playlist/travel"><img class="side-pl__cover" src="images/al-parallel.jpg" alt="" width="28" height="28">Путешествия</a></li>
+        <li><a class="side-pl__item" href="#/playlist/p2026"><img class="side-pl__cover" src="images/pl-trip.jpg" alt="" width="28" height="28">Плейлист 2026</a></li>
+      </ul>
+    </section>
+  </aside>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <a class="logo" href="#/" aria-label="SoundWave, на главную">
+      <svg class="logo__mark" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 10v4M6.5 7v10M11 3v18M15.5 6v12M20 9v6M24.5 11v2"/></svg>
+      <span class="logo__text">SoundWave</span>
+    </a>
+
+    <nav class="header__nav" aria-label="Каталог">
+      <a href="#/">Главная</a>
+      <a href="#/podcasts">Подкасты</a>
+      <a href="#/genres">Жанры</a>
+      <a href="#/collection">Моя музыка</a>
+    </nav>
+
+    <form class="search" role="search">
+      <label class="visually-hidden" for="q">Поиск</label>
+      <input id="q" type="search" placeholder="Поиск музыки, исполнителей…" autocomplete="off" enterkeyhint="search">
+      <svg class="icon search__icon"><use href="#i-search"/></svg>
+      <kbd class="search__kbd" aria-hidden="true">/</kbd>
+    </form>
+
+    <div class="header__actions">
+      <div class="view-switch" role="group" aria-label="Представление страницы">
+        <button type="button" data-view="auto" aria-pressed="true" title="Автоматически по ширине окна"><svg class="icon"><use href="#i-auto"/></svg><span>Авто</span></button>
+        <button type="button" data-view="desktop" aria-pressed="false" title="Desktop-версия"><svg class="icon"><use href="#i-monitor"/></svg><span>Desktop</span></button>
+        <button type="button" data-view="mobile" aria-pressed="false" title="Mobile-версия"><svg class="icon"><use href="#i-phone"/></svg><span>Mobile</span></button>
+      </div>
+      <button type="button" class="icon-btn header__bell" data-action="notifications" aria-haspopup="menu" aria-expanded="false" aria-label="Уведомления"><svg class="icon"><use href="#i-bell"/></svg><span class="dot" aria-hidden="true"></span></button>
+      <button type="button" class="avatar" data-action="profile" aria-haspopup="menu" aria-expanded="false" aria-label="Профиль">А</button>
+    </div>
+  </header>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main" id="main" tabindex="-1">
+
+    <!-- Home page: static markup -->
+    <div class="view" id="view-home">
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__text">
+          <h1 class="hero__title" id="hero-title">Музыка вдохновляет каждый&nbsp;день</h1>
+          <p class="hero__lead">Миллионы треков, персональные плейлисты и подкасты всегда с тобой.</p>
+          <button type="button" class="btn btn--primary" data-action="play-list" data-key="playlist:hits"><svg class="icon"><use href="#i-play"/></svg>Слушать сейчас</button>
+        </div>
+        <figure class="hero__visual">
+          <img src="images/hero.jpg" alt="Чёрные накладные наушники" width="1000" height="800">
+        </figure>
+        <p class="hero__note" aria-hidden="true">Больше,<br>чем просто<br>музыка ♡</p>
+      </section>
+
+      <section class="section" id="playlists" aria-labelledby="pl-title">
+        <div class="section__head">
+          <h2 class="section__title" id="pl-title">Популярные плейлисты</h2>
+          <a class="section__more" href="#/collection">Все<svg class="icon"><use href="#i-chevron"/></svg></a>
+        </div>
+        <ul class="playlists">
+          <li class="pl-card">
+            <img src="images/pl-hits.jpg" alt="" width="600" height="600" loading="lazy">
+            <h3 class="pl-card__title"><a href="#/playlist/hits">Хиты 2026</a></h3>
+            <p class="pl-card__meta">5 треков</p>
+          </li>
+          <li class="pl-card">
+            <img src="images/pl-work.jpg" alt="" width="600" height="600" loading="lazy">
+            <h3 class="pl-card__title"><a href="#/playlist/work">Для работы</a></h3>
+            <p class="pl-card__meta">4 трека</p>
+          </li>
+          <li class="pl-card">
+            <img src="images/pl-road.jpg" alt="" width="600" height="600" loading="lazy">
+            <h3 class="pl-card__title"><a href="#/playlist/road">В дороге</a></h3>
+            <p class="pl-card__meta">4 трека</p>
+          </li>
+          <li class="pl-card">
+            <img src="images/pl-relax.jpg" alt="" width="600" height="600" loading="lazy">
+            <h3 class="pl-card__title"><a href="#/playlist/relax">Релакс</a></h3>
+            <p class="pl-card__meta">4 трека</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="releases" aria-labelledby="rel-title">
+        <div class="section__head">
+          <h2 class="section__title" id="rel-title">Новые релизы</h2>
+          <a class="section__more" href="#/releases">Все<svg class="icon"><use href="#i-chevron"/></svg></a>
+        </div>
+        <ul class="albums">
+          <li class="album">
+            <div class="album__cover">
+              <img src="images/al-eternal.jpg" alt="" width="600" height="600" loading="lazy">
+              <span class="album__badge">Новинка</span>
+              <button type="button" class="album__play" data-action="play-list" data-key="album:eternal" aria-label="Слушать альбом Eternal"><svg class="icon"><use href="#i-play"/></svg></button>
+            </div>
+            <h3 class="album__title"><a href="#/album/eternal">Eternal</a></h3>
+            <p class="album__artist">Luna Vista</p>
+            <p class="album__meta">Альбом, 2026</p>
+          </li>
+          <li class="album">
+            <div class="album__cover">
+              <img src="images/al-neon.jpg" alt="" width="600" height="600" loading="lazy">
+              <button type="button" class="album__play" data-action="play-list" data-key="album:neon" aria-label="Слушать альбом Neon Lights"><svg class="icon"><use href="#i-play"/></svg></button>
+            </div>
+            <h3 class="album__title"><a href="#/album/neon">Neon Lights</a></h3>
+            <p class="album__artist">The Weekenders</p>
+            <p class="album__meta">Альбом, 2026</p>
+          </li>
+          <li class="album">
+            <div class="album__cover">
+              <img src="images/al-moments.jpg" alt="" width="600" height="600" loading="lazy">
+              <button type="button" class="album__play" data-action="play-list" data-key="album:moments" aria-label="Слушать альбом Моменты"><svg class="icon"><use href="#i-play"/></svg></button>
+            </div>
+            <h3 class="album__title"><a href="#/album/moments">Моменты</a></h3>
+            <p class="album__artist">Анна Крой</p>
+            <p class="album__meta">Альбом, 2026</p>
+          </li>
+          <li class="album">
+            <div class="album__cover">
+              <img src="images/al-parallel.jpg" alt="" width="600" height="600" loading="lazy">
+              <span class="album__badge">Новинка</span>
+              <button type="button" class="album__play" data-action="play-list" data-key="album:parallel" aria-label="Слушать EP Parallel"><svg class="icon"><use href="#i-play"/></svg></button>
+            </div>
+            <h3 class="album__title"><a href="#/album/parallel">Parallel</a></h3>
+            <p class="album__artist">Solar Mind</p>
+            <p class="album__meta">EP, 2026</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="charts" aria-labelledby="rec-title">
+        <div class="section__head">
+          <h2 class="section__title" id="rec-title">Рекомендации для вас</h2>
+          <a class="section__more" href="#/charts">Все<svg class="icon"><use href="#i-chevron"/></svg></a>
+        </div>
+        <div class="recs">
+          <ol class="tracks">
+            <li class="track" data-id="0">
+              <button type="button" class="track__main" data-action="play" data-id="0" data-key="recs">
+                <img class="track__cover" src="images/tr-1.jpg" alt="" width="200" height="200" loading="lazy">
+                <span class="track__info"><span class="track__title">Свет внутри</span><span class="track__artist">Luna Vista</span></span>
+              </button>
+              <span class="track__time">2:06</span>
+              <button type="button" class="icon-btn like" data-action="like" data-id="0" aria-pressed="true" aria-label="Убрать из любимых: Свет внутри"><svg class="icon"><use href="#i-heart"/></svg></button>
+              <button type="button" class="icon-btn track__more" data-action="menu" data-id="0" data-key="recs" aria-haspopup="menu" aria-label="Действия с треком Свет внутри"><svg class="icon"><use href="#i-more"/></svg></button>
+            </li>
+            <li class="track" data-id="1">
+              <button type="button" class="track__main" data-action="play" data-id="1" data-key="recs">
+                <img class="track__cover" src="images/tr-2.jpg" alt="" width="200" height="200" loading="lazy">
+                <span class="track__info"><span class="track__title">Город засыпает</span><span class="track__artist">Анна Крой</span></span>
+              </button>
+              <span class="track__time">3:13</span>
+              <button type="button" class="icon-btn like" data-action="like" data-id="1" aria-pressed="false" aria-label="В любимые: Город засыпает"><svg class="icon"><use href="#i-heart"/></svg></button>
+              <button type="button" class="icon-btn track__more" data-action="menu" data-id="1" data-key="recs" aria-haspopup="menu" aria-label="Действия с треком Город засыпает"><svg class="icon"><use href="#i-more"/></svg></button>
+            </li>
+            <li class="track" data-id="2">
+              <button type="button" class="track__main" data-action="play" data-id="2" data-key="recs">
+                <img class="track__cover" src="images/tr-3.jpg" alt="" width="200" height="200" loading="lazy">
+                <span class="track__info"><span class="track__title">Параллели</span><span class="track__artist">Solar Mind</span></span>
+              </button>
+              <span class="track__time">2:57</span>
+              <button type="button" class="icon-btn like" data-action="like" data-id="2" aria-pressed="false" aria-label="В любимые: Параллели"><svg class="icon"><use href="#i-heart"/></svg></button>
+              <button type="button" class="icon-btn track__more" data-action="menu" data-id="2" data-key="recs" aria-haspopup="menu" aria-label="Действия с треком Параллели"><svg class="icon"><use href="#i-more"/></svg></button>
+            </li>
+            <li class="track" data-id="3">
+              <button type="button" class="track__main" data-action="play" data-id="3" data-key="recs">
+                <img class="track__cover" src="images/tr-4.jpg" alt="" width="200" height="200" loading="lazy">
+                <span class="track__info"><span class="track__title">Новый мир</span><span class="track__artist">The Weekenders</span></span>
+              </button>
+              <span class="track__time">2:06</span>
+              <button type="button" class="icon-btn like" data-action="like" data-id="3" aria-pressed="false" aria-label="В любимые: Новый мир"><svg class="icon"><use href="#i-heart"/></svg></button>
+              <button type="button" class="icon-btn track__more" data-action="menu" data-id="3" data-key="recs" aria-haspopup="menu" aria-label="Действия с треком Новый мир"><svg class="icon"><use href="#i-more"/></svg></button>
+            </li>
+          </ol>
+
+          <aside class="promo" aria-labelledby="promo-title">
+            <svg class="icon promo__crown" aria-hidden="true"><use href="#i-crown"/></svg>
+            <h3 class="promo__title" id="promo-title">Ваша музыка всегда рядом</h3>
+            <p class="promo__text">С Premium треки играют без рекламы и доступны без интернета.</p>
+            <button type="button" class="btn btn--light" data-action="premium">Попробовать Premium</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="collection" aria-labelledby="col-title">
+        <div class="section__head">
+          <h2 class="section__title" id="col-title">Моя коллекция</h2>
+          <a class="section__more" href="#/collection">Открыть<svg class="icon"><use href="#i-chevron"/></svg></a>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Разделы коллекции">
+          <button type="button" role="tab" id="tab-tracks" aria-controls="panel-tracks" aria-selected="true">Плейлисты</button>
+          <button type="button" role="tab" id="tab-podcasts" aria-controls="panel-podcasts" aria-selected="false" tabindex="-1">Подкасты</button>
+        </div>
+        <ul class="collection" id="panel-tracks" role="tabpanel" aria-labelledby="tab-tracks">
+          <li><a class="col-item" href="#/liked"><span class="col-item__icon" style="--c:#8B5CF6"><svg class="icon"><use href="#i-heart"/></svg></span><span><b>Любимые треки</b><small data-count="liked">1 трек</small></span></a></li>
+          <li><a class="col-item" href="#/playlist/gym"><img class="col-item__icon" src="images/pl-gym.jpg" alt="" width="200" height="200" loading="lazy"><span><b>Тренировки</b><small>3 трека</small></span></a></li>
+          <li><a class="col-item" href="#/playlist/work"><img class="col-item__icon" src="images/pl-work.jpg" alt="" width="200" height="200" loading="lazy"><span><b>Работа</b><small>4 трека</small></span></a></li>
+          <li><a class="col-item" href="#/playlist/relax"><img class="col-item__icon" src="images/pl-relax.jpg" alt="" width="200" height="200" loading="lazy"><span><b>Релакс</b><small>4 трека</small></span></a></li>
+          <li><a class="col-item" href="#/playlist/travel"><img class="col-item__icon" src="images/al-parallel.jpg" alt="" width="200" height="200" loading="lazy"><span><b>Путешествия</b><small>3 трека</small></span></a></li>
+        </ul>
+        <ul class="collection" id="panel-podcasts" role="tabpanel" aria-labelledby="tab-podcasts" hidden>
+          <li><a class="col-item" href="#/podcasts"><img class="col-item__icon" src="images/tr-3.jpg" alt="" width="200" height="200" loading="lazy"><span><b>Звук изнутри</b><small>SoundWave Studio</small></span></a></li>
+          <li><a class="col-item" href="#/podcasts"><img class="col-item__icon" src="images/al-neon.jpg" alt="" width="200" height="200" loading="lazy"><span><b>Как делают хиты</b><small>Анна Крой</small></span></a></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Other pages are rendered here by js/views.js -->
+    <div class="view view--page" id="view-page" hidden></div>
+
+    <footer class="footer">
+      <a class="logo logo--small" href="#/"><svg class="logo__mark" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 10v4M6.5 7v10M11 3v18M15.5 6v12M20 9v6M24.5 11v2"/></svg><span class="logo__text">SoundWave</span></a>
+      <nav class="footer__nav" aria-label="Служебные ссылки">
+        <a href="#/genres">Жанры</a>
+        <a href="#/charts">Чарты</a>
+        <a href="#/podcasts">Подкасты</a>
+        <button type="button" class="link-btn" data-action="shortcuts">Горячие клавиши</button>
+      </nav>
+      <div class="footer__social">
+        <a class="icon-btn" href="#main" aria-label="Telegram"><svg class="icon"><use href="#i-telegram"/></svg></a>
+        <a class="icon-btn" href="#main" aria-label="YouTube"><svg class="icon"><use href="#i-youtube"/></svg></a>
+        <a class="icon-btn" href="#main" aria-label="Instagram"><svg class="icon"><use href="#i-insta"/></svg></a>
+      </div>
+      <p class="footer__copy">© 2026 SoundWave. Учебный проект. Фото: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>. Музыка: Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), лицензия <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+    </footer>
+  </main>
+
+  <!-- ============ PLAYER BAR ============ -->
+  <section class="player" aria-label="Музыкальный плеер">
+    <div class="player__now">
+      <button type="button" class="player__open" data-action="fs-open" aria-label="Открыть плеер на весь экран">
+        <img class="player__cover" data-p="cover" src="images/tr-1.jpg" alt="" width="200" height="200">
+        <span class="player__info">
+          <span class="player__title" data-p="title">Свет внутри</span>
+          <span class="player__artist" data-p="artist">Luna Vista</span>
+        </span>
+      </button>
+      <button type="button" class="icon-btn like player__like" data-p="like" aria-pressed="true" aria-label="Убрать из любимых"><svg class="icon"><use href="#i-heart"/></svg></button>
+    </div>
+
+    <div class="player__center">
+      <div class="player__controls">
+        <button type="button" class="icon-btn player__secondary" data-p="shuffle" aria-pressed="false" aria-label="Перемешать" title="Перемешать (S)"><svg class="icon"><use href="#i-shuffle"/></svg></button>
+        <button type="button" class="icon-btn player__secondary" data-p="prev" aria-label="Предыдущий трек" title="Предыдущий (Shift+←)"><svg class="icon"><use href="#i-prev"/></svg></button>
+        <button type="button" class="play-btn" data-p="play" aria-label="Воспроизвести" title="Пробел"><svg class="icon"><use href="#i-play"/></svg></button>
+        <button type="button" class="icon-btn" data-p="next" aria-label="Следующий трек" title="Следующий (Shift+→)"><svg class="icon"><use href="#i-next"/></svg></button>
+        <button type="button" class="icon-btn player__secondary repeat-btn" data-p="repeat" aria-pressed="false" aria-label="Повтор выключен"><svg class="icon"><use href="#i-repeat"/></svg></button>
+      </div>
+      <div class="player__progress">
+        <span class="player__time" data-p="cur">0:00</span>
+        <input type="range" class="range" data-p="seek" min="0" max="126" value="0" aria-label="Позиция трека">
+        <span class="player__time" data-p="dur">2:06</span>
+      </div>
+    </div>
+
+    <div class="player__extra">
+      <button type="button" class="icon-btn" data-action="queue" aria-expanded="false" aria-controls="queue" aria-label="Очередь" title="Очередь (Q)"><svg class="icon"><use href="#i-queue"/></svg></button>
+      <button type="button" class="icon-btn" data-p="mute" aria-label="Выключить звук" title="Звук (M)"><svg class="icon"><use href="#i-volume"/></svg></button>
+      <input type="range" class="range range--volume" data-p="volume" min="0" max="100" value="60" aria-label="Громкость">
+      <button type="button" class="icon-btn" data-action="fs-open" aria-label="Плеер на весь экран" title="На весь экран (F)"><svg class="icon"><use href="#i-expand"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ============ QUEUE DRAWER ============ -->
+  <aside class="drawer" id="queue" aria-labelledby="queue-title" hidden>
+    <div class="drawer__head">
+      <h2 class="drawer__title" id="queue-title">Очередь</h2>
+      <button type="button" class="icon-btn drawer__close" data-action="queue-close" aria-label="Закрыть очередь"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="drawer__body" id="queue-body"></div>
+  </aside>
+
+</div>
+
+<!-- ============ FULL-SCREEN PLAYER ============ -->
+<section class="fs" id="fs" aria-label="Сейчас играет" hidden>
+  <div class="fs__backdrop" data-p="backdrop" aria-hidden="true"></div>
+  <div class="fs__top">
+    <button type="button" class="icon-btn fs__close" data-action="fs-close" aria-label="Свернуть плеер"><svg class="icon"><use href="#i-down"/></svg></button>
+    <p class="fs__label">Сейчас играет</p>
+    <button type="button" class="icon-btn" data-action="queue" aria-expanded="false" aria-controls="queue" aria-label="Очередь"><svg class="icon"><use href="#i-queue"/></svg></button>
+  </div>
+  <div class="fs__body">
+    <div class="fs__art">
+      <img class="fs__cover" data-p="cover" src="images/tr-1.jpg" alt="" width="600" height="600">
+    </div>
+    <div class="fs__panel">
+      <div class="fs__meta">
+        <div class="fs__text">
+          <h2 class="fs__title" data-p="title">Свет внутри</h2>
+          <p class="fs__sub"><a data-p="artist" href="#/artist/Luna%20Vista">Luna Vista</a>, <a data-p="album" href="#/album/eternal">Eternal</a></p>
+        </div>
+        <button type="button" class="icon-btn like fs__like" data-p="like" aria-pressed="true" aria-label="Убрать из любимых"><svg class="icon"><use href="#i-heart"/></svg></button>
+      </div>
+      <div class="fs__progress">
+        <input type="range" class="range" data-p="seek" min="0" max="126" value="0" aria-label="Позиция трека">
+        <div class="fs__times"><span data-p="cur">0:00</span><span class="eq eq--big" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-p="dur">2:06</span></div>
+      </div>
+      <div class="fs__controls">
+        <button type="button" class="icon-btn" data-p="shuffle" aria-pressed="false" aria-label="Перемешать"><svg class="icon"><use href="#i-shuffle"/></svg></button>
+        <button type="button" class="icon-btn icon-btn--lg" data-p="prev" aria-label="Предыдущий трек"><svg class="icon"><use href="#i-prev"/></svg></button>
+        <button type="button" class="play-btn play-btn--lg" data-p="play" aria-label="Воспроизвести"><svg class="icon"><use href="#i-play"/></svg></button>
+        <button type="button" class="icon-btn icon-btn--lg" data-p="next" aria-label="Следующий трек"><svg class="icon"><use href="#i-next"/></svg></button>
+        <button type="button" class="icon-btn repeat-btn" data-p="repeat" aria-pressed="false" aria-label="Повтор выключен"><svg class="icon"><use href="#i-repeat"/></svg></button>
+      </div>
+      <div class="fs__volume">
+        <button type="button" class="icon-btn" data-p="mute" aria-label="Выключить звук"><svg class="icon"><use href="#i-volume"/></svg></button>
+        <input type="range" class="range" data-p="volume" min="0" max="100" value="60" aria-label="Громкость">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POPUPS ============ -->
+<div class="menu" id="menu" role="menu" tabindex="-1" hidden></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<dialog class="dialog" id="dlg-playlist" aria-labelledby="dlg-playlist-title">
+  <form method="dialog" class="dialog__form">
+    <h2 class="dialog__title" id="dlg-playlist-title">Новый плейлист</h2>
+    <label class="field">
+      <span class="field__label">Название</span>
+      <input type="text" name="title" maxlength="40" required placeholder="Например, «Музыка для учёбы»">
+    </label>
+    <div class="dialog__actions">
+      <button type="button" class="btn btn--ghost" data-close>Отмена</button>
+      <button type="submit" class="btn btn--primary" value="ok">Создать</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="dlg-confirm" aria-labelledby="dlg-confirm-title">
+  <form method="dialog" class="dialog__form">
+    <h2 class="dialog__title" id="dlg-confirm-title">Удалить?</h2>
+    <p class="dialog__text"></p>
+    <div class="dialog__actions">
+      <button type="button" class="btn btn--ghost" data-close>Отмена</button>
+      <button type="submit" class="btn btn--danger" value="ok">Удалить</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog dialog--wide" id="dlg-keys" aria-labelledby="dlg-keys-title">
+  <form method="dialog" class="dialog__form">
+    <h2 class="dialog__title" id="dlg-keys-title">Горячие клавиши</h2>
+    <dl class="keys">
+      <div><dt><kbd>Пробел</kbd></dt><dd>Пауза и воспроизведение</dd></div>
+      <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Перемотка на 5 секунд</dd></div>
+      <div><dt><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd></dt><dd>Предыдущий и следующий трек</dd></div>
+      <div><dt><kbd>Shift</kbd> + <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Громкость</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>Выключить и включить звук</dd></div>
+      <div><dt><kbd>L</kbd></dt><dd>Добавить текущий трек в любимые</dd></div>
+      <div><dt><kbd>S</kbd> / <kbd>R</kbd></dt><dd>Перемешивание / режим повтора</dd></div>
+      <div><dt><kbd>Q</kbd></dt><dd>Очередь</dd></div>
+      <div><dt><kbd>F</kbd></dt><dd>Плеер на весь экран</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Перейти к поиску</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Закрыть меню, очередь или плеер</dd></div>
+    </dl>
+    <div class="dialog__actions">
+      <button type="submit" class="btn btn--primary" value="ok">Понятно</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
