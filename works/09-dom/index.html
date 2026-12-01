@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Печь 9: конструктор пиццы</title>
+  <meta name="description" content="Соберите пиццу: размер, тесто и до восьми ингредиентов. Модель на доске меняется вместе с составом, цена пересчитывается сразу.">
+  <meta name="theme-color" content="#1E2B22">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23E0A458'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='%23D23C25'/%3E%3Ccircle cx='12' cy='13' r='2.4' fill='%23FFF4D6'/%3E%3Ccircle cx='19.5' cy='18' r='2.4' fill='%23FFF4D6'/%3E%3Ccircle cx='19' cy='11.5' r='1.6' fill='%232F7D32'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+
+  <header class="top">
+    <div class="top__in">
+      <a class="logo" href="#builder" aria-label="Печь 9, к конструктору">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#E0A458"/><circle cx="16" cy="16" r="10.5" fill="#D23C25"/><circle cx="12" cy="13" r="2.4" fill="#FFF4D6"/><circle cx="19.5" cy="18" r="2.4" fill="#FFF4D6"/><circle cx="19" cy="11.5" r="1.6" fill="#2F7D32"/></svg>
+        <span>Печь&nbsp;9</span>
+      </a>
+
+      <nav class="tabs" aria-label="Разделы">
+        <a class="tab" href="#builder" data-tab="builder">Конструктор</a>
+        <a class="tab" href="#menu" data-tab="menu">Меню</a>
+        <a class="tab" href="#orders" data-tab="orders">Заказы <span class="tab__badge" id="ordersBadge" hidden>0</span></a>
+        <a class="tab" href="#stats" data-tab="stats">Статистика</a>
+      </nav>
+
+      <a class="cart-link" href="#cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg>
+        Корзина <span class="cart-link__count" id="cartCount">0</span>
+      </a>
+    </div>
+    <div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+  </header>
+
+  <main id="main">
+  <div class="view" id="builder" data-view="builder">
+  <div class="builder">
+    <!-- 3D stage: the pizza model follows the state -->
+    <section class="stage" aria-labelledby="stageTitle">
+      <h2 id="stageTitle" class="visually-hidden">Модель пиццы</h2>
+      <div class="stage__scene" id="scene" role="img" aria-label="Трёхмерная модель собранной пиццы"></div>
+
+      <div class="stage__hud">
+        <p class="hud-size"><span id="hudDiameter">30</span> см <small id="hudSlices">6 кусков</small></p>
+        <p class="hud-price" aria-live="polite"><span id="hudPrice">0</span>&nbsp;₽</p>
+      </div>
+
+      <dl class="stage__facts">
+        <div><dt>Вес</dt><dd><span id="factWeight">0</span> г</dd></div>
+        <div><dt>Энергия</dt><dd><span id="factKcal">0</span> ккал</dd></div>
+        <div><dt>Ингредиентов</dt><dd><span id="factCount">0</span> из 8</dd></div>
+      </dl>
+
+      <p class="stage__hint" id="stageHint">Потяните пиццу, чтобы повернуть. Нажмите на ингредиент на пицце, чтобы убрать его.</p>
+      <div class="tip" id="tip" hidden></div>
+      <div class="stage__fallback" id="fallback" hidden>
+        <p>Браузер не смог включить WebGL, поэтому модель не показана. Конструктор и расчёт цены работают как обычно.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="pageTitle">
+      <div class="panel__head">
+        <h1 id="pageTitle">Конструктор пиццы</h1>
+        <p class="lede">Выберите размер и тесто, затем добавьте до восьми ингредиентов. Модель на доске и цена меняются сразу.</p>
+        <ol class="steps" aria-label="Шаги сборки">
+          <li class="step" data-step="size"><span class="step__dot">1</span>Размер</li>
+          <li class="step" data-step="base"><span class="step__dot">2</span>Тесто</li>
+          <li class="step" data-step="toppings"><span class="step__dot">3</span>Начинка</li>
+        </ol>
+        <div class="quick">
+          <button type="button" class="btn btn--ghost btn--sm" id="randomBtn">Случайная пицца</button>
+          <a class="btn btn--ghost btn--sm" href="#menu">Взять из меню</a>
+        </div>
+      </div>
+
+      <fieldset class="group" id="sizeGroup">
+        <legend class="group__title"><span class="group__num">1</span>Размер</legend>
+        <div class="options options--3" id="sizeOptions"></div>
+      </fieldset>
+
+      <fieldset class="group" id="baseGroup">
+        <legend class="group__title"><span class="group__num">2</span>Тесто</legend>
+        <div class="options options--3" id="baseOptions"></div>
+      </fieldset>
+
+      <fieldset class="group" id="toppingGroup">
+        <legend class="group__title"><span class="group__num">3</span>Начинка</legend>
+        <div class="group__bar">
+          <div class="filters" role="group" aria-label="Фильтр ингредиентов" id="filters">
+            <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Все</button>
+            <button type="button" class="chip" data-filter="cheese" aria-pressed="false">Сыр</button>
+            <button type="button" class="chip" data-filter="meat" aria-pressed="false">Мясо</button>
+            <button type="button" class="chip" data-filter="veg" aria-pressed="false">Овощи и фрукты</button>
+          </div>
+          <div class="meter" aria-hidden="true"><span class="meter__fill" id="meterFill"></span></div>
+        </div>
+        <p class="group__note" id="toppingNote">Сначала выберите тесто, после этого можно добавлять начинку.</p>
+        <div class="toppings" id="toppingList"></div>
+      </fieldset>
+
+      <section class="summary" id="summary" aria-labelledby="summaryTitle">
+        <h2 id="summaryTitle">Ваша пицца</h2>
+        <p class="summary__desc" id="pizzaDesc">Выберите размер и тесто.</p>
+        <div class="summary__chips" id="compChips"></div>
+
+        <table class="bill">
+          <caption class="visually-hidden">Расчёт стоимости</caption>
+          <tbody id="billBody"></tbody>
+          <tfoot>
+            <tr class="bill__total"><th scope="row">Итого за 1 шт.</th><td><span id="totalPrice">0</span>&nbsp;₽</td></tr>
+          </tfoot>
+        </table>
+
+        <form class="promo" id="promoForm" novalidate>
+          <label for="promoInput">Промокод</label>
+          <div class="promo__row">
+            <input id="promoInput" name="promo" type="text" autocomplete="off" maxlength="12" placeholder="Например, PECH10" aria-describedby="promoMsg">
+            <button type="submit" class="btn btn--ghost">Применить</button>
+          </div>
+          <p class="field-msg" id="promoMsg"></p>
+        </form>
+
+        <div class="order-row">
+          <div class="qty" role="group" aria-label="Количество">
+            <button type="button" class="qty__btn" id="qtyMinus" aria-label="Уменьшить количество">−</button>
+            <output id="qtyValue" aria-live="polite">1</output>
+            <button type="button" class="qty__btn" id="qtyPlus" aria-label="Увеличить количество">+</button>
+          </div>
+          <button type="button" class="btn btn--primary" id="addToCart" disabled>Добавить в корзину</button>
+        </div>
+        <div class="summary__links">
+          <button type="button" class="btn-link" id="saveRecipeBtn">Сохранить как свой рецепт</button>
+          <button type="button" class="btn-link" id="resetBtn">Начать сборку заново</button>
+        </div>
+
+        <p class="notice" id="notice" role="status" aria-live="polite" hidden></p>
+      </section>
+    </section>
+  </div>
+
+  <section class="cart" id="cart" aria-labelledby="cartTitle">
+    <div class="cart__in">
+      <div class="cart__head">
+        <h2 id="cartTitle">Корзина</h2>
+        <p class="cart__sum">Сумма заказа: <strong><span id="cartTotal">0</span>&nbsp;₽</strong></p>
+      </div>
+      <p class="cart__empty" id="cartEmpty">Здесь появятся собранные пиццы. Соберите первую и нажмите «Добавить в корзину».</p>
+      <ul class="cart__list" id="cartList"></ul>
+      <div class="cart__foot">
+        <button type="button" class="btn btn--primary" id="checkoutBtn" disabled>Оформить заказ</button>
+        <p class="notice" id="cartNotice" role="status" aria-live="polite" hidden></p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ===== Menu: ready-made pizzas and saved recipes ===== -->
+  <section class="view page" id="menu" data-view="menu" aria-labelledby="menuTitle" hidden>
+    <div class="page__in">
+      <div class="page__head">
+        <div>
+          <h1 id="menuTitle">Меню пицц</h1>
+          <p class="lede">Готовые сочетания и ваши сохранённые рецепты. Пиццу можно сразу положить в корзину или открыть в конструкторе и поменять.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search">
+          <span class="visually-hidden">Поиск по меню</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" id="menuSearch" placeholder="Название или ингредиент" autocomplete="off">
+        </label>
+        <div class="filters" role="group" aria-label="Фильтр меню" id="menuFilters">
+          <button type="button" class="chip is-active" data-menu-filter="all" aria-pressed="true">Все</button>
+          <button type="button" class="chip" data-menu-filter="hit" aria-pressed="false">Хиты</button>
+          <button type="button" class="chip" data-menu-filter="veg" aria-pressed="false">Без мяса</button>
+          <button type="button" class="chip" data-menu-filter="spicy" aria-pressed="false">Острые</button>
+          <button type="button" class="chip" data-menu-filter="mine" aria-pressed="false">Мои</button>
+        </div>
+        <label class="select">
+          <span class="visually-hidden">Сортировка</span>
+          <select id="menuSort">
+            <option value="popular">Сначала популярные</option>
+            <option value="cheap">Сначала дешевле</option>
+            <option value="expensive">Сначала дороже</option>
+            <option value="name">По названию</option>
+          </select>
+        </label>
+      </div>
+      <p class="toolbar__count" id="menuCount" aria-live="polite"></p>
+
+      <div class="menu-grid" id="menuGrid"></div>
+      <div class="empty" id="menuEmpty" hidden>
+        <p id="menuEmptyText">Ничего не нашлось.</p>
+        <button type="button" class="btn btn--ghost" id="menuReset">Сбросить поиск и фильтры</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Orders ===== -->
+  <section class="view page" id="orders" data-view="orders" aria-labelledby="ordersTitle" hidden>
+    <div class="page__in">
+      <div class="page__head">
+        <div>
+          <h1 id="ordersTitle">Заказы</h1>
+          <p class="lede">Оформленные заказы и их статусы. Пока включён переключатель, кухня сама переводит заказы на следующий этап.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="kitchenToggle" checked>
+          <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+          <span>Кухня работает</span>
+        </label>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Статус заказа" id="orderFilters"></div>
+        <label class="search">
+          <span class="visually-hidden">Поиск заказа</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" id="orderSearch" placeholder="Номер заказа или имя" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="orders" id="ordersWrap">
+        <table class="orders__table">
+          <caption class="visually-hidden">Список заказов</caption>
+          <thead>
+            <tr><th scope="col">Заказ</th><th scope="col">Гость</th><th scope="col">Состав</th><th scope="col">Сумма</th><th scope="col">Статус</th><th scope="col"><span class="visually-hidden">Действия</span></th></tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="ordersEmpty" hidden>
+        <p id="ordersEmptyText">Заказов пока нет. Соберите пиццу, добавьте её в корзину и оформите заказ.</p>
+        <div class="empty__actions">
+          <a class="btn btn--primary btn--auto" href="#builder">Собрать пиццу</a>
+          <button type="button" class="btn btn--ghost" data-demo>Добавить демо-заказы</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Stats ===== -->
+  <section class="view page" id="stats" data-view="stats" aria-labelledby="statsTitle" hidden>
+    <div class="page__in">
+      <div class="page__head">
+        <div>
+          <h1 id="statsTitle">Статистика</h1>
+          <p class="lede">Считается по всем заказам, кроме отменённых. Цифры меняются сразу после нового заказа или смены статуса.</p>
+        </div>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="stats-grid" id="statsGrid">
+        <section class="card card--wide" aria-labelledby="chartIngTitle">
+          <h2 id="chartIngTitle">Популярные ингредиенты</h2>
+          <p class="card__sub">Сколько пицц заказали с каждым ингредиентом</p>
+          <div class="bars" id="chartIngredients"></div>
+        </section>
+        <section class="card" aria-labelledby="chartSizeTitle">
+          <h2 id="chartSizeTitle">Размеры</h2>
+          <p class="card__sub">Доля пицц каждого размера</p>
+          <div class="donut-wrap">
+            <div class="donut" id="sizeDonut"><span id="sizeDonutTotal">0</span></div>
+            <ul class="legend" id="sizeLegend"></ul>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="chartStatusTitle">
+          <h2 id="chartStatusTitle">Заказы по статусам</h2>
+          <p class="card__sub">На каком этапе сейчас заказы</p>
+          <div class="status-strip" id="statusStrip"></div>
+          <ul class="legend" id="statusLegend"></ul>
+        </section>
+        <section class="card card--wide" aria-labelledby="topTitle">
+          <h2 id="topTitle">Популярные пиццы</h2>
+          <p class="card__sub">Пять пицц, которые заказывали чаще всего</p>
+          <ol class="top-list" id="topPizzas"></ol>
+        </section>
+      </div>
+      <div class="empty" id="statsEmpty" hidden>
+        <p>Статистика появится после первого заказа.</p>
+        <div class="empty__actions">
+          <a class="btn btn--primary btn--auto" href="#builder">Собрать пиццу</a>
+          <button type="button" class="btn btn--ghost" data-demo>Добавить демо-заказы</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="foot">
+    <p>Практическая работа № 9, вариант 10. Пиццерия «Печь 9» вымышлена, заказ никуда не отправляется. 3D: three.js r149, лицензия MIT.</p>
+  </footer>
+
+  <div class="mbar" id="mbar">
+    <p class="mbar__price"><span id="mbarPrice">0</span>&nbsp;₽ <small id="mbarInfo">выберите тесто</small></p>
+    <button type="button" class="btn btn--primary" id="mbarAdd" disabled>В корзину</button>
+  </div>
+
+  <!-- ===== Dialogs ===== -->
+  <dialog class="dialog" id="saveDialog" aria-labelledby="saveTitle">
+    <form method="dialog" class="dialog__form" id="saveForm" novalidate>
+      <div class="dialog__head">
+        <h2 id="saveTitle">Сохранить рецепт</h2>
+        <button type="button" class="dialog__close" data-close aria-label="Закрыть">×</button>
+      </div>
+      <div class="dialog__preview" id="savePreview"></div>
+      <label class="field">
+        <span class="field__label">Название пиццы</span>
+        <input type="text" id="recipeName" maxlength="24" autocomplete="off" placeholder="Например, Пятничная" aria-describedby="recipeMsg">
+        <span class="field__row"><span class="field-msg" id="recipeMsg"></span><span class="field__count" id="recipeCount">0 / 24</span></span>
+      </label>
+      <div class="dialog__foot">
+        <button type="button" class="btn btn--ghost" data-close>Отмена</button>
+        <button type="submit" class="btn btn--primary btn--auto">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="checkoutDialog" aria-labelledby="checkoutTitle">
+    <form method="dialog" class="dialog__form" id="checkoutForm" novalidate>
+      <div class="dialog__head">
+        <h2 id="checkoutTitle">Оформление заказа</h2>
+        <button type="button" class="dialog__close" data-close aria-label="Закрыть">×</button>
+      </div>
+      <p class="dialog__sum">К оплате: <strong><span id="checkoutSum">0</span>&nbsp;₽</strong></p>
+      <label class="field">
+        <span class="field__label">Имя</span>
+        <input type="text" id="custName" maxlength="40" autocomplete="name" aria-describedby="custNameMsg">
+        <span class="field-msg" id="custNameMsg"></span>
+      </label>
+      <label class="field">
+        <span class="field__label">Телефон</span>
+        <input type="tel" id="custPhone" maxlength="18" autocomplete="tel" placeholder="+7 900 000-00-00" aria-describedby="custPhoneMsg">
+        <span class="field-msg" id="custPhoneMsg"></span>
+      </label>
+      <fieldset class="segmented" id="custMode">
+        <legend class="field__label">Как получить</legend>
+        <label><input type="radio" name="mode" value="delivery" checked><span>Доставка</span></label>
+        <label><input type="radio" name="mode" value="pickup"><span>Самовывоз</span></label>
+      </fieldset>
+      <label class="field" id="addressField">
+        <span class="field__label">Адрес</span>
+        <input type="text" id="custAddress" maxlength="80" autocomplete="street-address" placeholder="Улица, дом, квартира" aria-describedby="custAddressMsg">
+        <span class="field-msg" id="custAddressMsg"></span>
+      </label>
+      <label class="field">
+        <span class="field__label">Когда</span>
+        <select id="custTime"></select>
+      </label>
+      <div class="dialog__foot">
+        <button type="button" class="btn btn--ghost" data-close>Вернуться к корзине</button>
+        <button type="submit" class="btn btn--primary btn--auto">Подтвердить заказ</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog dialog--wide" id="orderDialog" aria-labelledby="orderTitle">
+    <form method="dialog" class="dialog__form" id="orderForm" novalidate>
+      <div class="dialog__head">
+        <h2 id="orderTitle">Заказ</h2>
+        <button type="button" class="dialog__close" data-close aria-label="Закрыть">×</button>
+      </div>
+      <p class="dialog__meta" id="orderMeta"></p>
+      <ol class="timeline" id="orderTimeline"></ol>
+      <label class="field">
+        <span class="field__label">Статус</span>
+        <select id="orderStatus"></select>
+      </label>
+      <ul class="order-items" id="orderItems"></ul>
+      <p class="field-msg" id="orderMsg"></p>
+      <p class="dialog__sum">Сумма: <strong><span id="orderSum">0</span>&nbsp;₽</strong></p>
+      <div class="dialog__foot dialog__foot--split">
+        <button type="button" class="btn btn--danger" id="orderCancel">Отменить заказ</button>
+        <div class="dialog__foot-right">
+          <button type="button" class="btn btn--ghost" data-close>Закрыть</button>
+          <button type="submit" class="btn btn--primary btn--auto" id="orderSave">Сохранить</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="vendor/three/three.min.js"></script>
+  <script src="js/pizza3d.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/sections.js"></script>
+</body>
+</html>
