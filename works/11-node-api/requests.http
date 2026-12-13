@@ -1,0 +1,46 @@
+@base = http://localhost:4000/api
+
+### Список задач, сначала ближайшие сроки
+GET {{base}}/tasks?sort=due_date&order=asc
+
+### Поиск и фильтры
+GET {{base}}/tasks?search=экзамен&category_id=1&status=in_progress
+
+### Просроченные
+GET {{base}}/tasks?overdue=true
+
+### Статистика
+GET {{base}}/tasks/stats
+
+### Создать задачу
+POST {{base}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Сдать практическую работу №11",
+  "description": "REST API + PostgreSQL",
+  "priority": "high",
+  "due_date": "2026-12-20",
+  "category_id": 1
+}
+
+### Заменить задачу
+PUT {{base}}/tasks/1
+Content-Type: application/json
+
+{ "title": "Подготовить презентацию к защите", "priority": "high", "due_date": "2026-12-15", "category_id": 1, "status": "in_progress" }
+
+### Отметить выполненной
+PATCH {{base}}/tasks/1/status
+Content-Type: application/json
+
+{ "status": "done" }
+
+### Удалить
+DELETE {{base}}/tasks/12
+
+### Категории и статусы
+GET {{base}}/categories
+
+###
+GET {{base}}/statuses
