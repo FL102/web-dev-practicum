@@ -1,0 +1,11 @@
+{
+  "name": "shopping-list-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PWA: офлайн-список покупок",
+  "scripts": {
+    "start": "node server.js 8080",
+    "test": "node --test tests/"
+  }
+}
