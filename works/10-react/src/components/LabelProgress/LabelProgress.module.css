@@ -1,0 +1,12 @@
+.wrap { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: center; }
+.donut { width: 140px; height: 140px; transform: rotate(-90deg); }
+.track { fill: none; stroke: var(--bg); stroke-width: 14; }
+.seg { fill: none; stroke-width: 14; transition: stroke-dasharray .4s; }
+.value, .caption { transform: rotate(90deg); transform-origin: 70px 70px; text-anchor: middle; fill: var(--text); }
+.value { font-size: 24px; font-weight: 800; }
+.caption { font-size: 11px; fill: var(--muted); }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.legend button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; border: 0; border-radius: 8px; background: none; color: var(--text-2); text-align: left; }
+.legend button:hover { background: var(--violet-50); }
+.legend i { width: 10px; height: 10px; border-radius: 50%; }
+.legend b { margin-left: auto; font-variant-numeric: tabular-nums; }

@@ -1,0 +1,32 @@
+.calendar { user-select: none; }
+.head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.head h3 { margin: 0; font-size: 1rem; }
+.head button {
+  display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--border);
+  border-radius: 50%; background: var(--surface); color: var(--text-2);
+}
+.head button:hover { border-color: var(--violet); color: var(--violet); }
+.grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.week { padding: 4px 0; text-align: center; color: var(--muted); font-size: .76rem; }
+.day {
+  position: relative; display: grid; place-items: center; aspect-ratio: 1; max-height: 40px;
+  border: 0; border-radius: 50%; background: none; color: var(--text); font-size: .88rem; font-variant-numeric: tabular-nums;
+  transition: background .12s;
+}
+.day:hover { background: var(--violet-50); }
+.outside { color: #b6bccb; }
+.today { font-weight: 800; color: var(--violet); box-shadow: inset 0 0 0 1.5px var(--violet); }
+.selected, .selected:hover { background: var(--violet); color: #fff; }
+.dots { position: absolute; bottom: 3px; left: 50%; display: flex; gap: 2px; transform: translateX(-50%); }
+.dots i, .legend i { display: block; width: 5px; height: 5px; border-radius: 50%; }
+.selected .dots i { box-shadow: 0 0 0 1px #fff; }
+.todo { background: #94a3b8; }
+.progress { background: var(--amber); }
+.done { background: var(--green); }
+.overdue { background: var(--red); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; color: var(--muted); font-size: .76rem; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+
+.large .day { max-height: 64px; font-size: 1rem; border-radius: 12px; }
+.large .dots { bottom: 7px; }
+.large .dots i { width: 7px; height: 7px; }

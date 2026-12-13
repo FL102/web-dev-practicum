@@ -1,0 +1,17 @@
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+  color: var(--text-2); font-weight: 500; font-size: .92rem;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.tab:hover { border-color: var(--violet); color: var(--violet); }
+.count { padding: 0 7px; border-radius: 99px; background: var(--bg); font-size: .78rem; font-weight: 700; }
+.warn .count { background: var(--red-50); color: var(--red); }
+.current, .current:hover { background: var(--violet); border-color: var(--violet); color: #fff; }
+.current .count { background: rgba(255, 255, 255, .22); color: #fff; }
+
+@media (max-width: 560px) {
+  .tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .tab { flex: none; }
+}
